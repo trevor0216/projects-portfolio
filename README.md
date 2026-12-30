@@ -127,6 +127,17 @@ The "contact me" envelope on the home page saves emails to a Google Sheet. Until
 
 If you edit the script later, publish it with Deploy → Manage deployments → Edit → New version, which keeps the same URL.
 
+## Find hiring managers
+
+`/hiring-manager-finder` is a Claude Code skill for the job search. It isn't part of the website. Give it companies you want to work at, and it finds the people likely to manage the role, with reasons and LinkedIn profiles.
+
+1. Create an [Apollo](https://www.apollo.io) account. Apollo only gives free accounts access to these lookups if they're registered with a **work email address**, and other limits may apply. Paid accounts aren't affected.
+2. In Apollo, open Settings → Integrations → API Keys and create a key. Select only `api/v1/mixed_people/api_search` (free search) and `api/v1/people/bulk_match` (optional paid lookup).
+3. If you don't have a `.env.local` file yet, run `cp .env.example .env.local`. Open it and fill in `APOLLO_API_KEY`. Don't paste the key into chat or add it to Vercel.
+4. In Claude Code, type `/hiring-manager-finder` followed by one or more companies.
+
+Searching is free. The paid lookup costs about 1 Apollo credit per person, and Claude asks first. Your answers and results stay on your computer, because Git ignores them. Back them up yourself if you want to keep them.
+
 ## Before sending it to recruiters
 
 - [ ] Replace the example project, "Project Two"

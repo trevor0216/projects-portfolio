@@ -42,3 +42,9 @@ next-env.d.ts
 
 # template listing required env vars (no real values)
 !.env.example
+
+# hiring-manager-finder: private job search data (this repo is public)
+/.claude/skills/hiring-manager-finder/runs/
+/.claude/skills/hiring-manager-finder/targeting/*
+!/.claude/skills/hiring-manager-finder/targeting/_template.md
+__pycache__/
