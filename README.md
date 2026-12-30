@@ -4,7 +4,7 @@ A personal projects page to send to recruiters. It should show, quickly and on a
 
 **Stack:** Next.js (React), TypeScript and Tailwind CSS, running on Node.js 24 and hosted on Vercel.
 
-**Status:** working starter page with placeholder text. Not deployed yet.
+**Status:** home page, project pages, about pages and email signup work. The signup still needs a Google Sheet. Not deployed yet.
 
 ## Start here
 
@@ -96,19 +96,43 @@ Look at the preview link on the pull request, then merge it. After pulling someo
 
 | To change | Edit |
 | --- | --- |
-| Name, intro, links and projects | `src/data/site.ts` |
-| Page layout | `src/app/page.tsx` |
+| Projects | Type `/add-project` in Claude Code, or edit `src/data/projects.ts` (6 at most) |
+| Home page sequence and timing | `src/components/HomeStage.tsx` |
+| The character | `src/components/Character.tsx` |
+| Where the clouds land | `src/components/FartCloudCluster.tsx` |
+| The doodles behind "about me" | `src/components/SideInfo.tsx` |
+| Education page | `src/app/education/page.tsx` |
+| Experience page | `src/app/experience/page.tsx` |
+| "Right now" page | `src/app/right-now/page.tsx` |
+| Contact details and signup wording | `src/components/ContactNote.tsx` |
+| Page transition | `src/components/SwirlTransition.tsx` |
+| Project page layout | `src/app/projects/[slug]/page.tsx` |
 | Browser tab title and search description | `src/app/layout.tsx` |
 | Colors and global styles | `src/app/globals.css` |
 | Images and other files | Add them to `public/` |
 
 This repo is public. Don't commit passwords, API keys, confidential work from an employer, or a resume showing a home address or phone number. Put keys in `.env.local`, which Git ignores, and in Vercel's Environment Variables settings.
 
+## Connect the email signup
+
+The "contact me" envelope on the home page saves emails to a Google Sheet. Until this is set up, visitors see "Signups aren't open yet".
+
+1. The sheet's owner should do this. In the Google Sheet, open Share and set General access to **Restricted**, because it will hold people's email addresses.
+2. Open Extensions → Apps Script. Replace what's there with the contents of `scripts/google-sheet-signup.gs`, and save.
+3. Make a secret by running `openssl rand -hex 24`. In Apps Script, open Project Settings → Script Properties and add it as `SECRET`.
+4. Choose Deploy → New deployment → Web app. Set "Execute as" to **Me** and "Who has access" to **Anyone**, then deploy and copy the web app URL. "Anyone" only lets the site reach the script; without the secret it saves nothing, and the sheet stays private.
+5. Run `cp .env.example .env.local`, fill in the URL and the secret, and restart `npm run dev`.
+6. Sign up with your own email and check that it appears in the sheet's "Signups" tab.
+7. Add the same two variables in Vercel under Settings → Environment Variables, then redeploy.
+
+If you edit the script later, publish it with Deploy → Manage deployments → Edit → New version, which keeps the same URL.
+
 ## Before sending it to recruiters
 
-- [ ] Replace every `[bracketed]` placeholder in `src/data/site.ts` and `src/app/layout.tsx`
+- [ ] Replace the example project, "Project Two"
+- [ ] Connect the email signup and send yourself a test
 - [ ] Add 3 to 5 projects, each saying what it does, what you did and the result
-- [ ] Add email, GitHub, LinkedIn and resume links, and test every link
+- [ ] Test the email and LinkedIn links, and add GitHub or a resume if you want them
 - [ ] Add screenshots or short demos
 - [ ] Check it on a phone and with keyboard navigation
 - [ ] Add a social preview image so the link looks good when shared
@@ -131,8 +155,9 @@ This repo is public. Don't commit passwords, API keys, confidential work from an
 
 | Tool | Use it for | Add it |
 | --- | --- | --- |
-| [Motion](https://motion.dev) | Most React animations; start here | `npm install motion` |
-| [GSAP](https://gsap.com) | Complex timelines and scroll effects | `npm install gsap @gsap/react` |
+| [Motion](https://motion.dev) | Character and interface animation | Already installed |
+| [GSAP](https://gsap.com) | The swirl page transition | Already installed |
+| [Rough.js](https://roughjs.com) | Hand-drawn shapes | Already installed |
 | [React Three Fiber](https://r3f.docs.pmnd.rs) | 3D scenes, built on Three.js | `npm install three @react-three/fiber @react-three/drei` and `npm install -D @types/three` |
 
 Heavy animation and 3D can slow the page down. Test on a phone, and respect the visitor's reduced-motion setting.
